@@ -1,12 +1,13 @@
 // No { desynchronized: true }: on Android it puts the canvas on an overlay where the CSS glow filter can't apply, leaving the ASCII blank.
 const canvas = document.getElementById('bg'), ctx = canvas.getContext('2d');
 const plots = document.getElementById('plots'), pctx = plots.getContext('2d');
-const RAMP = ' .,:-=+*#%@', FONT = '14px monospace', CH = 16, M = 48; // M: edge plot band width
+const RAMP = ' .,:-=+*#%@', FONT = '14px monospace', CH = 16;
+let M = 48, small = false; // M: edge plot band width, slimmer on phones (small)
 // Wave simulation: G px per cell, PAD absorbing cells beyond each window edge, Courant number 0.5, wavelength 105 px at red.
 const G = 3, PAD = 30, S2 = 0.25, RED_CELLS = 35, STEPS_PER_SEC = 60, WARMUP = 600; // RED_CELLS: wavelength at red, in cells
 const ABS_R = 12, ABS_MAX = 0.2; // heading absorber: loss ramps up over ABS_R cells to ABS_MAX inside the glyphs (tested: ~7% reflected vs 76% for a solid wall)
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W, H, CW, cols, rows, X0, Y0, last = 0, glowCss = '', h1Css = '';
+let W, H, simW = 0, simH = 0, CW, cols, rows, X0, Y0, last = 0, glowCss = '', h1Css = '';
 let NX, NY, u, prev, glyph, edgeLoss, absProfile, absMult = 1, loss, phase = 0, stepAcc = 0, warm = 0, gain = 1e-6;
 const MIRROR_R = 20; // px radius of the reflective disc under the pointer
 const OFF = -1e4, cursor = { x: OFF, y: OFF }, target = { ...cursor }; // disc eases toward the pointer; parked off-screen until it appears
@@ -15,18 +16,30 @@ const b = { x: Math.random() * innerWidth, y: Math.random() * innerHeight }; // 
 
 function resize() {
   const d = devicePixelRatio || 1;
-  W = canvas.clientWidth; H = canvas.clientHeight; // the canvas's CSS size (100lvh tall), not the window's
+  W = canvas.clientWidth; H = canvas.clientHeight; // the canvas's CSS size: the visible screen (100dvh)
+  small = W < 600; M = small ? 28 : 48;
   canvas.width = plots.width = W * d; canvas.height = plots.height = H * d;
   ctx.setTransform(d, 0, 0, d, 0, 0); pctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.font = FONT; ctx.textBaseline = 'top';
   CW = ctx.measureText('M').width;
   cols = Math.floor((W - 2 * M) / CW); rows = Math.floor((H - 2 * M) / CH);
   X0 = (W - cols * CW) / 2; Y0 = (H - rows * CH) / 2; // ASCII grid is centred, leaving a border band >= M for the plots
-  initSim();
+  // A phone's toolbars changing only the height keep the running waves: the grid is sized for the tallest the screen gets.
+  if (W !== simW || H > simH) initSim(); else buildWalls();
+}
+
+// Tallest the visible screen gets (toolbars hidden), measured with a 100lvh probe; falls back to the current height.
+function largestHeight() {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:0;height:100lvh;visibility:hidden';
+  document.body.appendChild(probe);
+  const h = probe.clientHeight; probe.remove();
+  return Math.max(H, h || 0);
 }
 
 function initSim() {
-  NX = Math.ceil(W / G) + 2 * PAD; NY = Math.ceil(H / G) + 2 * PAD;
+  simW = W; simH = largestHeight();
+  NX = Math.ceil(simW / G) + 2 * PAD; NY = Math.ceil(simH / G) + 2 * PAD;
   u = new Float32Array(NX * NY); prev = new Float32Array(NX * NY); edgeLoss = new Float32Array(NX * NY);
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
     const d = Math.min(i, j, NX - 1 - i, NY - 1 - j); // sponge layer, entirely outside the window, soaks up outgoing waves
@@ -177,10 +190,11 @@ function edgePlot(from, to, step, at, place) {
   for (let k = 0, n = Math.round((to - from) / step); k <= n; k++) {
     const s = from + k * step, [x, y] = at(s), [px, py] = place(s, 2 * levelAt(x, y) - 1);
     path[k ? 'lineTo' : 'moveTo'](px, py);
-    dots.moveTo(px + 4, py); dots.arc(px, py, 4, 0, 2 * Math.PI); // markersize 6 pt = 8 px
+    const r = small ? 2.5 : 4; // markersize 6 pt = 8 px; smaller on phones
+    dots.moveTo(px + r, py); dots.arc(px, py, r, 0, 2 * Math.PI);
   }
   pctx.strokeStyle = pctx.fillStyle = `hsl(${sp.h}, ${sp.s}%, ${sp.l + 5}%)`;
-  pctx.lineWidth = 2; pctx.lineJoin = 'round'; // linewidth 1.5 pt = 2 px
+  pctx.lineWidth = small ? 1.25 : 2; pctx.lineJoin = 'round'; // linewidth 1.5 pt = 2 px
   pctx.stroke(path);
   pctx.fill(dots);
 }
@@ -191,16 +205,16 @@ function axesBox() {
   const x0 = X0, x1 = X0 + cols * CW, y0 = Y0, y1 = Y0 + rows * CH, box = new Path2D(), ticks = new Path2D();
   box.rect(x0, y0, x1 - x0, y1 - y0);
   for (let i = 0; i < cols; i += 2) {
-    const x = X0 + (i + 0.5) * CW, len = i % 10 ? 5 : 10;
+    const x = X0 + (i + 0.5) * CW, len = (i % 10 ? 5 : 10) * (small ? 0.6 : 1);
     ticks.moveTo(x, y0); ticks.lineTo(x, y0 + len); ticks.moveTo(x, y1); ticks.lineTo(x, y1 - len);
   }
   for (let j = 0; j < rows; j += 2) {
-    const y = Y0 + (j + 0.5) * CH, len = j % 10 ? 5 : 10;
+    const y = Y0 + (j + 0.5) * CH, len = (j % 10 ? 5 : 10) * (small ? 0.6 : 1);
     ticks.moveTo(x0, y); ticks.lineTo(x0 + len, y); ticks.moveTo(x1, y); ticks.lineTo(x1 - len, y);
   }
   pctx.strokeStyle = '#ededed';
-  pctx.lineWidth = 2; pctx.stroke(ticks);
-  pctx.lineWidth = 4; pctx.lineJoin = 'miter'; pctx.stroke(box);
+  pctx.lineWidth = small ? 1 : 2; pctx.stroke(ticks);
+  pctx.lineWidth = small ? 2 : 4; pctx.lineJoin = 'miter'; pctx.stroke(box);
 }
 
 function render() {
@@ -237,7 +251,7 @@ function render() {
   }
   // Each plot traces the brightness along the centre line of the outermost row or column it borders; bright points outward.
   const x1 = X0 + CW / 2, x2 = X0 + (cols - 0.5) * CW, y1 = Y0 + CH / 2, y2 = Y0 + (rows - 0.5) * CH;
-  const amp = Math.min(X0, Y0) / 2 - 6;
+  const amp = Math.min(X0, Y0) / 2 - (small ? 4 : 6);
   edgePlot(x1, x2, CW, s => [s, y1], (s, v) => [s, Y0 / 2 - v * amp]);
   edgePlot(x1, x2, CW, s => [s, y2], (s, v) => [s, H - Y0 / 2 + v * amp]);
   edgePlot(y1, y2, CH, s => [x1, s], (s, v) => [X0 / 2 - v * amp, s]);
@@ -245,9 +259,10 @@ function render() {
   axesBox();
   // Typeset like a journal figure: italic λ, upright value and unit, in STIX Two (Times-like, has Greek; Saira has none).
   pctx.textBaseline = 'top'; pctx.fillStyle = '#ededed';
-  pctx.font = 'italic 16px "STIX Two Text", serif'; pctx.fillText('λ', X0 + 16, Y0 + 14);
+  const fs = small ? 12 : 16, inset = small ? 8 : 16;
+  pctx.font = `italic ${fs}px "STIX Two Text", serif`; pctx.fillText('λ', X0 + inset, Y0 + inset - 2);
   const lw = pctx.measureText('λ').width;
-  pctx.font = '16px "STIX Two Text", serif'; pctx.fillText(` = ${formatWavelength(sp.nm)}`, X0 + 16 + lw, Y0 + 14);
+  pctx.font = `${fs}px "STIX Two Text", serif`; pctx.fillText(` = ${formatWavelength(sp.nm)}`, X0 + inset + lw, Y0 + inset - 2);
 }
 
 // UV makes the heading fluoresce; X-rays fade it toward see-through.
@@ -309,7 +324,7 @@ function frame(t) {
 // Reduced motion: no animation; settle the field and show one still frame, redone after a click moves the second source.
 function settle() { while (warm-- > 0) step(); for (let i = 0; i < 40; i++) updateGain(); render(); }
 
-addEventListener('resize', () => { // a phone's URL bar fires resize without changing the canvas; only rebuild on a real change
+addEventListener('resize', () => { // phones fire resize while scrolling; skip it when the canvas size didn't change
   if (canvas.clientWidth === W && canvas.clientHeight === H) return;
   resize(); if (still) settle();
 });

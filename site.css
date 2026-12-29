@@ -1,7 +1,7 @@
 html { background: #0b0b0b; }
 body { margin: 0; color: #ededed; font-family: system-ui, sans-serif; }
 body { touch-action: none; -webkit-user-select: none; user-select: none; } /* long-press and two-finger hold are controls here */
-#bg, #plots { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100lvh; z-index: -1; } /* lvh: a phone's URL bar showing or hiding doesn't resize it */
+#bg, #plots { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100dvh; z-index: -1; } /* dvh: the visible screen, so phone toolbars don't hide the bottom */
 main { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 4rem; } /* padding clears the edge plots */
 #mute { position: fixed; right: 8px; bottom: 8px; width: 32px; height: 32px; padding: 0; background: none; color: #ededed;
         border: 1px solid #ededed; border-radius: 4px; font: 16px monospace; cursor: pointer; }
@@ -32,7 +32,7 @@ body.page { touch-action: pan-y; -webkit-user-select: text; user-select: text; }
 .panel .links { justify-content: flex-start; margin-top: 2rem; }
 /* Phones: keep everything inside the 48 px plot bands and the screen width */
 @media (max-width: 600px) {
-  main { padding: 3.5rem 3.25rem; }
+  main { padding: 2.75rem 2.25rem; } /* plot bands are 28 px on phones */
   .links { flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; }
   .links .lens { padding: 0.55rem 0.9rem; }
   .sections { gap: 1rem; margin-top: 1.75rem; font-size: 1.15rem; }
