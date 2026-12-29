@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>projects</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body class="page">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="plots" aria-hidden="true"></canvas>
+    <main>
+      <div class="panel">
+        <h1>projects</h1>
+        <!-- From the public GitHub repos; ones without a GitHub description show only their name and language. -->
+        <ul class="projects">
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/Yb-YAG-crystal" target="_blank" rel="noopener">Yb-YAG-crystal</a><small>Python</small>
+            <p>Yb:YAG thin-disk amplifier simulation: spatial doping, pump and seed transport, thermal distortion, synthetic cameras and closed-loop control.</p>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/StructuredLightAmplification" target="_blank" rel="noopener">StructuredLightAmplification</a><small>Python</small>
+            <p>Yb:YAG thin-disk simulator, with a neural network that corrects the amplified structured light.</p>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/YbYAG-absorption-analysis" target="_blank" rel="noopener">YbYAG-absorption-analysis</a><small>Jupyter Notebook</small>
+            <p>Yb:YAG reflectance, transmission and PL data, with a notebook that works out the absorption cross-section.</p>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/YbYAG" target="_blank" rel="noopener">YbYAG</a><small>Jupyter Notebook</small>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/MM_Differential_Decomposition_GaAsBi" target="_blank" rel="noopener">MM_Differential_Decomposition_GaAsBi</a><small>Python</small>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/LGN" target="_blank" rel="noopener">LGN</a><small>Python</small>
+          </li>
+          <li>
+            <a data-ripple="5" href="https://github.com/aidasmik/OpjStudio" target="_blank" rel="noopener">OpjStudio</a><small>Python</small>
+          </li>
+        </ul>
+        <nav class="links" aria-label="Pages">
+          <a class="lens" data-ripple="5" href="./">home</a>
+          <a class="lens" data-ripple="5" href="science.html">science</a>
+        </nav>
+      </div>
+    </main>
+    <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false">♪</button>
+    <script src="waves.js"></script>
+  </body>
+</html>

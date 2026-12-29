@@ -1,11 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Website</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@1,400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css">
   </head>
   <body>
-    <h1>Hello!</h1>
-    <p>This is my first website.</p>
+    <!-- Two wave sources simulated on a grid and drawn in ASCII, both starting at random spots; a click moves one of them.
+         The pointer is a small mirror disc that reflects and stirs the waves. The heading absorbs them and casts a shadow.
+         Holding the left button sweeps toward shorter waves (violet, UV, X-ray), the right button (or two fingers) toward longer
+         ones (infrared, microwave, radio), with radio static and Geiger-counter clicks for X-rays. The edges plot the brightness along each edge. -->
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="plots" aria-hidden="true"></canvas> <!-- separate so the glow filter on #bg skips the plots -->
+    <main>
+      <div class="intro">
+        <h1>Hi!</h1>
+        <p>my name is <span id="name" data-ripple="15">AIDAS</span></p>
+        <nav class="links" aria-label="Profiles">
+          <a class="lens" data-ripple="5" href="https://www.instagram.com/" target="_blank" rel="noopener">instagram</a> <!-- placeholder: put your profile URL here -->
+          <a class="lens" data-ripple="5" href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin</a> <!-- placeholder: put your profile URL here -->
+          <a class="lens" data-ripple="5" href="https://github.com/aidasmik" target="_blank" rel="noopener">github</a>
+        </nav>
+        <nav class="sections" aria-label="Sections">
+          <a class="lens" data-ripple="10" href="projects.html">projects</a>
+          <a class="lens" data-ripple="10" href="science.html">science</a>
+        </nav>
+      </div>
+    </main>
+    <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false">♪</button>
+    <script src="waves.js"></script>
   </body>
 </html>
