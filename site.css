@@ -14,7 +14,7 @@ main { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: g
 .links { position: relative; margin-top: 1.25rem; display: flex; gap: 1.5rem; justify-content: center; font: italic 400 1rem Saira, sans-serif; }
 .sections { position: relative; margin-top: 2.5rem; display: flex; gap: 2.5rem; justify-content: center; font: italic 400 clamp(1.25rem, 2.5vw, 1.75rem) Saira, sans-serif; }
 .sections .lens { padding: 1.4rem 3.2rem; }
-.links::before, .sections::before { content: ''; position: absolute; left: -2.5rem; right: -2.5rem; top: 50%; border-top: 1px dashed rgb(237 237 237 / 0.5); z-index: -1; }
+.links::before, .sections::before { content: ''; position: absolute; left: -2.5rem; right: -2.5rem; top: 50%; border-top: 1px dashed rgba(237, 237, 237, 0.5); z-index: -1; }
 .lens { color: #ededed; text-decoration: none; padding: 0.7rem 1.6rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M24 2 L76 2 Q100 20 76 38 L24 38 Q0 20 24 2Z' fill='%230b0b0bd9' stroke='%23ededed' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .lens { transition: color 0.2s, text-shadow 0.2s, filter 0.2s; }
 .lens:hover, .lens:focus-visible { outline: none; color: #fff; text-shadow: 0 0 6px var(--glow, #fff), 0 0 14px var(--glow, #fff);
@@ -22,13 +22,13 @@ main { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: g
 h1 { margin: 0; font: italic 400 clamp(2rem, 6vw, 4rem) Saira, sans-serif; text-decoration: underline; text-underline-offset: 0.12em; }
 /* Sub-pages: content on a dark panel so it reads over the waves, and normal touch scrolling */
 body.page { touch-action: pan-y; -webkit-user-select: text; user-select: text; }
-.panel { box-sizing: border-box; width: min(44rem, 100%); padding: 2rem 2.5rem; background: rgb(11 11 11 / 0.85); border: 4px solid #ededed; }
-.panel > p { font: 400 1rem/1.6 system-ui, sans-serif; color: rgb(237 237 237 / 0.85); }
+.panel { box-sizing: border-box; width: min(44rem, 100%); padding: 2rem 2.5rem; background: rgba(11, 11, 11, 0.85); border: 4px solid #ededed; }
+.panel > p { font: 400 1rem/1.6 system-ui, sans-serif; color: rgba(237, 237, 237, 0.85); }
 .projects { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
 .projects a { overflow-wrap: anywhere; color: #ededed; text-decoration: none; font: italic 400 1.25rem Saira, sans-serif; transition: color 0.2s, text-shadow 0.2s; }
 .projects a:hover, .projects a:focus-visible { outline: none; color: #fff; text-shadow: 0 0 6px var(--glow, #fff), 0 0 14px var(--glow, #fff); }
-.projects small { margin-left: 0.75rem; font: 0.8rem monospace; color: rgb(237 237 237 / 0.6); }
-.projects p { margin: 0.35rem 0 0; font: 400 0.95rem/1.5 system-ui, sans-serif; color: rgb(237 237 237 / 0.8); }
+.projects small { margin-left: 0.75rem; font: 0.8rem monospace; color: rgba(237, 237, 237, 0.6); }
+.projects p { margin: 0.35rem 0 0; font: 400 0.95rem/1.5 system-ui, sans-serif; color: rgba(237, 237, 237, 0.8); }
 .panel .links { justify-content: flex-start; margin-top: 2rem; }
 /* Phones: keep everything inside the 48 px plot bands and the screen width */
 @media (max-width: 600px) {

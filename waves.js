@@ -178,7 +178,7 @@ function edgePlot(from, to, step, at, place) {
     path[k ? 'lineTo' : 'moveTo'](px, py);
     dots.moveTo(px + 4, py); dots.arc(px, py, 4, 0, 2 * Math.PI); // markersize 6 pt = 8 px
   }
-  pctx.strokeStyle = pctx.fillStyle = `hsl(${sp.h} ${sp.s}% ${sp.l + 5}%)`;
+  pctx.strokeStyle = pctx.fillStyle = `hsl(${sp.h}, ${sp.s}%, ${sp.l + 5}%)`;
   pctx.lineWidth = 2; pctx.lineJoin = 'round'; // linewidth 1.5 pt = 2 px
   pctx.stroke(path);
   pctx.fill(dots);
@@ -211,11 +211,12 @@ function render() {
   styleHeading(band, d);
   ctx.clearRect(0, 0, W, H); pctx.clearRect(0, 0, W, H);
   ctx.font = FONT; ctx.textBaseline = 'top';
-  const strong = `hsl(${sp.h} ${sp.s}% ${sp.l}% / 0.4)`, faint = `hsl(${sp.h} ${sp.s}% ${sp.l}% / 0.15)`;
-  const glow = `drop-shadow(0 0 4px hsl(${sp.h} ${sp.s}% ${sp.l - 5}%))`;
+  // Classic comma syntax throughout: some Android browsers ignore the newer space syntax in a canvas and draw black instead.
+  const strong = `hsla(${sp.h}, ${sp.s}%, ${sp.l}%, 0.4)`, faint = `hsla(${sp.h}, ${sp.s}%, ${sp.l}%, 0.15)`;
+  const glow = `drop-shadow(0 0 4px hsl(${sp.h}, ${sp.s}%, ${sp.l - 5}%))`;
   if (glow !== glowCss) { // neon glow as one GPU filter: per-glyph shadowBlur cost ~4 ms a frame
     canvas.style.filter = glowCss = glow;
-    document.documentElement.style.setProperty('--glow', `hsl(${sp.h} ${sp.s}% ${sp.l}%)`); // the name's hover glow follows the wave colour
+    document.documentElement.style.setProperty('--glow', `hsl(${sp.h}, ${sp.s}%, ${sp.l}%)`); // the name's hover glow follows the wave colour
   }
   const noise = band === 'microwave' || band === 'radio' ? 0.35 * d : 0, sparks = band === 'X-ray' ? 0.03 * d : 0;
   for (let j = 0; j < rows; j++) {
@@ -251,7 +252,7 @@ function render() {
 // UV makes the heading fluoresce; X-rays fade it toward see-through.
 function styleHeading(band, d) {
   const glow = band === 'ultraviolet' ? d : band === 'X-ray' ? 1 : 0;
-  const css = glow ? `text-shadow: 0 0 ${2 + 6 * glow}px hsl(275 100% 80%), 0 0 ${4 + 16 * glow}px hsl(275 100% 65%);` +
+  const css = glow ? `text-shadow: 0 0 ${2 + 6 * glow}px hsl(275, 100%, 80%), 0 0 ${4 + 16 * glow}px hsl(275, 100%, 65%);` +
     (band === 'X-ray' ? ` opacity: ${1 - 0.75 * d};` : '') : '';
   if (css !== h1Css) document.querySelector('h1').style.cssText = h1Css = css;
 }
