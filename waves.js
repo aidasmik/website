@@ -1,5 +1,6 @@
-const canvas = document.getElementById('bg'), ctx = canvas.getContext('2d', { desynchronized: true }); // low-latency hint: skips a compositor frame where supported
-const plots = document.getElementById('plots'), pctx = plots.getContext('2d', { desynchronized: true });
+// No { desynchronized: true }: on Android it puts the canvas on an overlay where the CSS glow filter can't apply, leaving the ASCII blank.
+const canvas = document.getElementById('bg'), ctx = canvas.getContext('2d');
+const plots = document.getElementById('plots'), pctx = plots.getContext('2d');
 const RAMP = ' .,:-=+*#%@', FONT = '14px monospace', CH = 16, M = 48; // M: edge plot band width
 // Wave simulation: G px per cell, PAD absorbing cells beyond each window edge, Courant number 0.5, wavelength 105 px at red.
 const G = 3, PAD = 30, S2 = 0.25, RED_CELLS = 35, STEPS_PER_SEC = 60, WARMUP = 600; // RED_CELLS: wavelength at red, in cells
