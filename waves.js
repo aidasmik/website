@@ -14,7 +14,7 @@ const b = { x: Math.random() * innerWidth, y: Math.random() * innerHeight }; // 
 
 function resize() {
   const d = devicePixelRatio || 1;
-  W = innerWidth; H = innerHeight;
+  W = canvas.clientWidth; H = canvas.clientHeight; // the canvas's CSS size (100lvh tall), not the window's
   canvas.width = plots.width = W * d; canvas.height = plots.height = H * d;
   ctx.setTransform(d, 0, 0, d, 0, 0); pctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.font = FONT; ctx.textBaseline = 'top';
@@ -307,7 +307,10 @@ function frame(t) {
 // Reduced motion: no animation; settle the field and show one still frame, redone after a click moves the second source.
 function settle() { while (warm-- > 0) step(); for (let i = 0; i < 40; i++) updateGain(); render(); }
 
-addEventListener('resize', () => { resize(); if (still) settle(); });
+addEventListener('resize', () => { // a phone's URL bar fires resize without changing the canvas; only rebuild on a real change
+  if (canvas.clientWidth === W && canvas.clientHeight === H) return;
+  resize(); if (still) settle();
+});
 addEventListener('pointermove', e => {
   if (cursor.x === OFF) { cursor.x = e.clientX; cursor.y = e.clientY; } // appear in place rather than sweep in from off-screen
   target.x = e.clientX; target.y = e.clientY;
