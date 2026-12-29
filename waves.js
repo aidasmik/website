@@ -190,11 +190,11 @@ function edgePlot(from, to, step, at, place) {
   for (let k = 0, n = Math.round((to - from) / step); k <= n; k++) {
     const s = from + k * step, [x, y] = at(s), [px, py] = place(s, 2 * levelAt(x, y) - 1);
     path[k ? 'lineTo' : 'moveTo'](px, py);
-    const r = small ? 2.5 : 4; // markersize 6 pt = 8 px; smaller on phones
+    const r = small ? 1.6 : 4; // markersize 6 pt = 8 px; smaller on phones
     dots.moveTo(px + r, py); dots.arc(px, py, r, 0, 2 * Math.PI);
   }
   pctx.strokeStyle = pctx.fillStyle = `hsl(${sp.h}, ${sp.s}%, ${sp.l + 5}%)`;
-  pctx.lineWidth = small ? 1.25 : 2; pctx.lineJoin = 'round'; // linewidth 1.5 pt = 2 px
+  pctx.lineWidth = small ? 0.8 : 2; pctx.lineJoin = 'round'; // linewidth 1.5 pt = 2 px
   pctx.stroke(path);
   pctx.fill(dots);
 }
@@ -213,8 +213,8 @@ function axesBox() {
     ticks.moveTo(x0, y); ticks.lineTo(x0 + len, y); ticks.moveTo(x1, y); ticks.lineTo(x1 - len, y);
   }
   pctx.strokeStyle = '#ededed';
-  pctx.lineWidth = small ? 1 : 2; pctx.stroke(ticks);
-  pctx.lineWidth = small ? 2 : 4; pctx.lineJoin = 'miter'; pctx.stroke(box);
+  pctx.lineWidth = small ? 0.75 : 2; pctx.stroke(ticks);
+  pctx.lineWidth = small ? 1.25 : 4; pctx.lineJoin = 'miter'; pctx.stroke(box);
 }
 
 function render() {
